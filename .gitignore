@@ -1,0 +1,29 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Build Outputs
+.next/
+dist/
+build/
+out/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+backend.log
+frontend.log
+run.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
