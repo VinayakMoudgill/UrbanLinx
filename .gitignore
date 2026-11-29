@@ -27,3 +27,7 @@ run.log
 .vscode/
 .idea/
 .DS_Store
+
+# Presentations / non-code
+docs/
+*.pptx
