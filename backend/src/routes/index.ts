@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { authenticate, authorize } from "../middleware/auth";
+import { authenticate, authorize, optionalAuthenticate } from "../middleware/auth";
 import * as auth from "../controllers/authController";
 import * as category from "../controllers/categoryController";
 import * as vendor from "../controllers/vendorController";
@@ -7,6 +7,7 @@ import * as offering from "../controllers/offeringController";
 import * as order from "../controllers/orderController";
 import * as review from "../controllers/reviewController";
 import * as admin from "../controllers/adminController";
+import * as chat from "../controllers/chatController";
 
 const router = Router();
 
@@ -57,5 +58,8 @@ router.delete("/admin/users/:id", authenticate, authorize("ADMIN"), admin.delete
 router.get("/admin/vendors", authenticate, authorize("ADMIN"), admin.listAllVendors);
 router.patch("/admin/vendors/:id/verify", authenticate, authorize("ADMIN"), admin.setVendorVerification);
 router.get("/admin/analytics", authenticate, authorize("ADMIN"), admin.analytics);
+
+// Chatbot (guests allowed; logged-in users get answers about their own orders)
+router.post("/chat", optionalAuthenticate, chat.chat);
 
 export default router;

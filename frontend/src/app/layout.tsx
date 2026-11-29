@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
+import ChatWidget from "@/components/ChatWidget";
 
 export const metadata: Metadata = {
   title: "UrbanLinx - Local Services Marketplace",
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <footer className="mt-16 border-t border-slate-200 py-6 text-center text-xs text-slate-400">
             UrbanLinx · Team Sentinels · TIET
           </footer>
+          <ChatWidget />
         </AuthProvider>
       </body>
     </html>

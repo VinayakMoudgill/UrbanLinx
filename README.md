@@ -56,6 +56,12 @@ npm install
 npm run dev                  # http://localhost:3000
 ```
 
+### 4. Chatbot (optional)
+
+A floating assistant ("Linx") on every page answers questions about vendors, offerings, how ordering and payment work, and, for logged-in users, their own orders. It uses Google's Gemini API (free tier; `gemini-3.5-flash-lite` with automatic fallback to other models when it is busy) and reads the live catalog from MySQL on each message.
+
+Get a free key at https://aistudio.google.com/apikey, set `GEMINI_API_KEY` in `backend/.env` and restart the backend. Without a key the widget still opens but replies with a "not configured" message. Endpoint: `POST /api/chat` (guests allowed, limited to 20 messages per minute).
+
 ## API overview
 
 All routes are prefixed with `/api`. Auth uses a short-lived JWT access token (`Authorization: Bearer`) plus a refresh token in an HttpOnly cookie (`POST /auth/refresh`).

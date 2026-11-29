@@ -74,7 +74,11 @@ DB_PASSWORD=root
 JWT_ACCESS_SECRET=dev_access_secret_change_me
 JWT_REFRESH_SECRET=dev_refresh_secret_change_me
 CLIENT_URL=http://localhost:3000
+
+# Chatbot (Google Gemini) - free key at https://aistudio.google.com/apikey
+GEMINI_API_KEY=
 EOF
+grep -q '^GEMINI_API_KEY=.\+' .env || printf '\033[33m! GEMINI_API_KEY is empty in backend/.env - the chatbot will reply "not configured".\n  Get a free key at https://aistudio.google.com/apikey\033[0m\n'
 [ -d node_modules ] || { info "Installing backend dependencies"; npm install; }
 
 USER_COUNT=$(docker exec "$MYSQL_CONTAINER" mysql -uroot -proot -N -e "SELECT COUNT(*) FROM urbanlinx.users" 2>/dev/null || echo 0)
@@ -124,6 +128,8 @@ echo
 echo "  Admin    : admin@urbanlinx.local    / admin123"
 echo "  Vendor   : ravi@urbanlinx.local     / vendor123"
 echo "  Customer : customer@urbanlinx.local / customer123"
+echo
+echo "  Chatbot  : click the chat button (bottom-right) on any page"
 echo
 echo "  Press Ctrl+C to stop everything (or run ./stop.sh)"
 echo "================================================"
